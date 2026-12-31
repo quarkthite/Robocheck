@@ -1,27 +1,21 @@
 # RoboCheck
 
-RoboCheck is a command-line pre-run diagnostic utility for mobile robots.
+RoboCheck is a small C++ program for running through a mobile robot’s pre-run checklist. You enter the battery percentage and answer questions about the motors, emergency stop, and sensors. The program prints each result and an overall readiness status based on your answers.
 
-The project aims to provide a structured way of checking important robot
-components before deployment and identifying conditions that may make a
-robot unsafe or unreliable to operate.
+## Build and run
 
-## Planned Checks
+With `g++` installed, run these commands from the repository directory:
 
-- Battery health
-- Motor status
-- Sensor health
-- Emergency stop
-- Overall robot readiness
+```sh
+g++ -std=c++17 main.cpp -o robocheck
+./robocheck
+```
 
-## Development
+On Windows, run `./robocheck.exe` after compiling.
 
-This project is being developed incrementally using Git for version
-control, branching, testing and release management.
-## Releases
+The program accepts a battery percentage from 0 to 100 and reports a low battery below 30%. It asks for `y` or `n` for each component. The checklist uses operator input only.
 
-### v1.0
-Initial RoboCheck release with basic battery, motor and emergency-stop diagnostics.
+## Version history
 
-### v2.0
-Extended RoboCheck with sensor-health diagnostics, improved battery validation and additional diagnostic improvements.
+- [v1.0](https://github.com/quarkthite/Robocheck/tree/v1.0) checks the battery, both motors, and the emergency stop.
+- [v2.0](https://github.com/quarkthite/Robocheck/tree/v2.0) adds ultrasonic, infrared, and IMU checks and validates the battery range.
